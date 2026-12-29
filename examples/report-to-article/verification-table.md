@@ -9,6 +9,7 @@
 | 5 | Chews most common format in 2025, ahead of sprays and diffusers | Same | p. 17 | Calming-claim launches, 2025 | Direct (shares withheld) | Public |
 | 6 | Lavender and chamomile calming chew, Japan, 2025, travel and fireworks | Same | p. 22 | Single product example | Direct | Public |
 | 7 | 63% would pay more for a product with published test results | Same | p. 44 | Buyers of mental-wellbeing products | Direct | Public |
+| 8 | The full report analyses 25 calming ingredients | Same | pp. 30–41 | Count only, no ingredient named | Direct | Public |
 
 ## Deliberately not used
 
@@ -21,7 +22,7 @@
 
 ## Checks
 
-- Every fact in the article maps to a row above: yes (7 of 7).
+- Every fact in the article maps to a row above: yes (8 of 8). Row 8 was missing from the first version of this table; `check_article.py` found it.
 - Scope kept: "six markets surveyed" and "18 markets tracked" are not presented as global figures.
 - No unsupported superlatives: none used.
 - Call to action points to a real form: placeholder to be replaced before publishing.

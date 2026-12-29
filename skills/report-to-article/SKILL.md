@@ -27,13 +27,30 @@ Goal: a public article that is accurate to the source, useful on its own, and le
 
 1. **Read everything.** Read the full report, including charts, footnotes and images. For slides and PDFs, look at each page as an image as well as the extracted text; extraction often drops chart labels and footnotes.
 2. **Build a fact ledger.** For each usable fact record: page, original wording, scope (time, market, sample, unit), what it supports, and its disclosure tier. Use [`references/verification-table.md`](references/verification-table.md).
-3. **Select before writing.** Choose a small number of public facts that tell one story: what is changing, the evidence, and what it means for the reader. Leave detailed breakdowns, full rankings and complete lists for the report.
-4. **Write.** Lead with the change or problem the reader cares about. Then say what the report covers and move into the excerpt. Keep a neutral, informed tone. Let the evidence carry the argument instead of telling readers what to do.
-5. **Verify.** Fill the "used in article" column of the ledger. Every sentence with a fact must map to a row.
-6. **Package.** Deliver three files:
+3. **Plan the next step.** Sort the facts into what the article, the summary and the demo will each give the reader. See [`references/next-step.md`](references/next-step.md).
+4. **Select before writing.** Choose a small number of public facts that tell one story: what is changing, the evidence, and what it means for the reader. Leave detailed breakdowns, full rankings and complete lists for the report.
+5. **Write.** Lead with the change or problem the reader cares about. Then say what the report covers and move into the excerpt. Keep a neutral, informed tone. Let the evidence carry the argument instead of telling readers what to do.
+6. **Verify.** Fill the "used in article" column of the ledger. Every sentence with a fact must map to a row. Then run the script below, fix every problem, and run it again.
+7. **Package.** Deliver three files:
    - `01_<topic>_article.md`: the article.
    - `02_<topic>_verification.md`: the completed verification table.
    - `03_<topic>_titles-images-notes.md`: up to three distinct title options, image positions with page references, disclosure notes and open questions.
+
+## The script
+
+[`scripts/check_article.py`](scripts/check_article.py) compares the article, the verification table and the report. Python 3.9+, no extra packages.
+
+```bash
+python3 scripts/check_article.py \
+  --article 01_topic_article.md --table 02_topic_verification.md \
+  --source report.md --blocked "Competitor A; Competitor B"
+```
+
+It stops on numbers with no row in the table, rows whose page does not contain the number, withheld or unconfirmed facts, claim words the source never uses, and block-listed names.
+
+It checks numbers and words, not meaning. "Most owners" and "one in three" pass, and so does a correct number in a misleading sentence. A person reads the article against the table before it goes out.
+
+For the script, save the report as text with a marker before each page, such as `**p. 9.**`. A sample is in [`../../examples/report-to-article/source-report.md`](../../examples/report-to-article/source-report.md).
 
 ## Common mistakes
 
@@ -45,6 +62,7 @@ Goal: a public article that is accurate to the source, useful on its own, and le
 
 ## Definition of done
 
+- `check_article.py` reports 0 problems, and a person has read the article against the table.
 - Every fact maps to a ledger row with a page reference.
 - No block-listed source appears anywhere, including image captions.
 - The article stays within the public tier when read as a whole.

@@ -1,0 +1,31 @@
+round,date,assistant,question_id,question_type,mentioned,correct,own_source,wrong_claim,claim_source
+Baseline,2026-09-01,Assistant A,Q1,brand,yes,partly,no,Serves 500 clients,Third-party directory
+Baseline,2026-09-01,Assistant B,Q1,brand,yes,no,no,Is a home goods retailer,Old marketplace profile
+Baseline,2026-09-01,Assistant C,Q1,brand,no,,no,,
+Baseline,2026-09-01,Assistant A,Q2,brand,yes,partly,no,Covers pet products only,Trade magazine article
+Baseline,2026-09-01,Assistant B,Q2,brand,no,,no,,
+Baseline,2026-09-01,Assistant C,Q2,brand,yes,yes,no,,
+Baseline,2026-09-01,Assistant A,Q3,category,no,,no,,
+Baseline,2026-09-01,Assistant B,Q3,category,no,,no,,
+Baseline,2026-09-01,Assistant C,Q3,category,no,,no,,
+Baseline,2026-09-01,Assistant A,Q4,category,yes,yes,no,,
+Baseline,2026-09-01,Assistant B,Q4,category,no,,no,,
+Baseline,2026-09-01,Assistant C,Q4,category,no,,no,,
+Baseline,2026-09-01,Assistant A,Q5,category,no,,no,,
+Baseline,2026-09-01,Assistant B,Q5,category,no,,no,,
+Baseline,2026-09-01,Assistant C,Q5,category,no,,no,,
+Round 2,2026-10-13,Assistant A,Q1,brand,yes,yes,yes,,
+Round 2,2026-10-13,Assistant B,Q1,brand,yes,partly,no,Serves 500 clients,Third-party directory
+Round 2,2026-10-13,Assistant C,Q1,brand,yes,partly,yes,Serves 500 clients,Third-party directory
+Round 2,2026-10-13,Assistant A,Q2,brand,yes,yes,yes,,
+Round 2,2026-10-13,Assistant B,Q2,brand,yes,yes,no,,
+Round 2,2026-10-13,Assistant C,Q2,brand,yes,yes,yes,,
+Round 2,2026-10-13,Assistant A,Q3,category,yes,yes,yes,,
+Round 2,2026-10-13,Assistant B,Q3,category,no,,no,,
+Round 2,2026-10-13,Assistant C,Q3,category,no,,no,,
+Round 2,2026-10-13,Assistant A,Q4,category,yes,yes,yes,,
+Round 2,2026-10-13,Assistant B,Q4,category,no,,no,,
+Round 2,2026-10-13,Assistant C,Q4,category,yes,partly,yes,41% of owners worldwide,Unknown
+Round 2,2026-10-13,Assistant A,Q5,category,no,,no,,
+Round 2,2026-10-13,Assistant B,Q5,category,no,,no,,
+Round 2,2026-10-13,Assistant C,Q5,category,no,,no,,

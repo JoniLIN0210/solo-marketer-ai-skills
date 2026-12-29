@@ -51,6 +51,24 @@ AI output often looks finished before it is correct. Each skill defines checks t
 - **Platforms:** status is read back from the platform. "Submitted" is not "published".
 - **Corrections:** when one error is found, search for the whole class of errors, not just the one that was pointed out.
 
+### Turn one hard rule into a check that can fail
+
+A rule in a document asks the AI to behave. A check finds out whether it did. For each skill, take the rule whose failure would cost the most and ask who can judge it:
+
+| Who can judge it | Rules of this kind | What to build |
+|---|---|---|
+| A script | Every number has a row in the table; nobody on the block-list; 6,000 did not become 6 万 | A small script that names the problem and stops the work |
+| Another reader, with a list | The scope matches the source; the layout is intact | A checklist or a table with one row per item |
+| Only a person who knows the field | Is this question worth answering? Is this the right customer? | Leave it to that person, and say so in the skill |
+
+Three habits make checks worth having:
+
+- **Break it on purpose.** Keep one file full of mistakes next to the clean one. A check that has never stopped anything has not been tested. `python3 demo.py` does this for every skill here.
+- **Say what the check cannot see.** Each skill lists it. A passed check with a hidden blind spot is worse than no check.
+- **Write failures back.** When a mistake gets past, add it to the broken file first, then fix the check.
+
+The first run of `check_article.py` found a number with no source in this repository's own sample article, which had been marked "every fact maps to a row".
+
 ## Step 5. Maintain and migrate
 
 - **Keep stable rules and changing facts apart.** Rules and workflows live in the skill. Facts that change (current projects, contact status, platform rules, file locations) live in a separate project-state file and are treated as snapshots.

@@ -47,6 +47,14 @@ When instructions conflict, follow them in this order:
 
 **Common mistakes:** ...
 
+## The check
+
+<!-- CONFIGURE: pick the hard rule that would cost the most to break, and write a script or a checklist that can fail. See Step 4 of docs/playbook.md. -->
+
+- What it checks: ...
+- How to run it: ...
+- What it cannot see, and who looks at that instead: ...
+
 ## Definition of done
 
 Run [`references/qa-checklist.md`](references/qa-checklist.md) at a depth that matches the risk. Report what was delivered, where it is, what was checked, what is still unconfirmed, and the true status of any external action.

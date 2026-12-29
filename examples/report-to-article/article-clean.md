@@ -1,6 +1,6 @@
 # Report preview | Calm pets, busy shelves: what's driving the pet wellness boom
 
-*Fictional example built from [`sample-report-excerpt.md`](sample-report-excerpt.md).*
+*Fictional example built from [`source-report.md`](source-report.md).*
 
 Pet care used to stop at food, toys and vet visits. Owners now also buy for their pets' mental wellbeing, and product developers are following.
 

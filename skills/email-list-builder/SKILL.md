@@ -29,7 +29,7 @@ Goal: a campaign list that reaches every relevant contact and nobody who should 
 1. **Collect inputs.** Master contact file (all sheets, including notes), current block-list, the list of people who already received this content, the campaign topic and the target business segments.
 2. **Normalise and merge.** Normalise every address and group all rows by address.
 3. **Apply hard exclusions.** Use [`references/exclusion-rules.md`](references/exclusion-rules.md). Record every reason.
-4. **Identify what each company actually does.** Use, in order: the company or product name, well-known facts about the brand, the topics the contact has shown interest in, then job title and department. Generic names ("Technology", "Global", "Group") are not enough. Mark unclear companies "needs review" instead of guessing.
+4. **Identify what each company actually does.** First draw who along the supply chain cares about this topic, with [`references/topic-map.md`](references/topic-map.md). Then place each company. Use, in order: the company or product name, well-known facts about the brand, the topics the contact has shown interest in, then job title and department. Generic names ("Technology", "Global", "Group") are not enough. Mark unclear companies "needs review" instead of guessing.
 5. **Select and order segments.** Contacts in core segments come first, then directly related suppliers, then adjacent segments. Engagement signals (replies, demos, meetings) raise a contact's order within a segment; they are not entry requirements.
 6. **Batch.** Split the list using the batch size and pacing your email service and domain can handle (see configuration).
 7. **Check.** Run the script below, or the same checks by hand.
@@ -51,6 +51,20 @@ python3 scripts/build_list.py \
 ```
 
 It writes `send_list.csv`, `excluded.csv`, `batches.csv` and `report.md`, and exits with an error if any leak check fails.
+
+### Checking a list you were given
+
+[`scripts/check_list.py`](scripts/check_list.py) tests a list that already exists: last campaign's list, one a colleague sent, or one an AI built by hand. It checks every address against the full contact history and names each person who has to come off, with the reason.
+
+```bash
+python3 scripts/check_list.py --list their-list.csv \
+  --contacts contacts.csv --blocklist blocklist.csv \
+  --already-received already_received.csv \
+  --exclude-status customer,unsubscribed,bounced,do_not_contact \
+  --segments "brand,supplier,manufacturer"
+```
+
+The scripts read status columns and tags. They do not read free-text notes. If "asked us to stop" is written in a notes field, turn it into a status first.
 
 ## Configuration
 

@@ -1,39 +1,51 @@
-# 一人市场团队的 AI Skills（中文说明）
+# 一人市场团队的 AI Skills
 
-英文原版见 [README.md](README.md)。
+把总部一份英文报告，变成中国客户的线索：四个 AI Skill，从翻译一直做到把邮件发给对的人。
 
-这个仓库收录了一套给「一个人做 B2B 市场」用的 AI Skills，以及背后的方法。
+```text
+英文报告  →  中文材料  →  公开文章  →  被 AI 引用  →  发给对的人
+          doc-localization  report-to-article  geo-publishing  email-list-builder
+```
 
-大多数「AI 做营销」的资料是一堆提示词。提示词写起来容易，但不可靠：AI 会忘掉你的规则、编造数字，还会悄悄做你没批准的事。这里换了一种做法：每个 Skill 写清楚**这件事应该怎么做**——哪些来源算数、什么绝不能公开、怎样才算「做完」、哪些动作必须由人来点确认。这样 AI 每次都按同样的标准做，你也能检查它有没有做到。
+外企很少缺内容，难的是让内容在本地市场起作用，而且往往只有很小的团队。只做翻译不够：用词读着别扭，读者看完就走，国内的 AI 助手看的是另一套平台，邮件发给了库里所有人。
 
-这些内容来自我在一家 B2B 数据公司独自负责市场工作的经验，内容、线索、邮件、展会和销售支持都由一个人承担。所有公司信息都已去除，示例全部使用虚构公司。
+| 步骤 | 常见的难处 | 这个 Skill 怎么做 |
+|---|---|---|
+| 1. [`doc-localization`](skills/doc-localization/) | 术语前后不一，中文放进去版式就乱 | 以一份行业词表为准，保留原版式，逐页检查 |
+| 2. [`report-to-article`](skills/report-to-article/) | 文章有人看，却没人留下联系方式 | 先规划三步：文章、摘要、演示，[每一步都留好下一步的理由](skills/report-to-article/references/next-step.md) |
+| 3. [`geo-publishing`](skills/geo-publishing/) | 同一篇文章到处发，AI 还是不引用 | 每篇只答一个真实问题，发到[各家 AI 常看的平台](skills/geo-publishing/references/china-platforms.md)，再测 AI 怎么说 |
+| 4. [`email-list-builder`](skills/email-list-builder/) | 群发了一大批，真正相关的没几个 | 先为主题[画出产业链](skills/email-list-builder/references/topic-map.md)，再找上面的公司 |
 
-## 里面有什么
+每个 Skill 也可以单独用，换个市场也行：把词表、平台和目标客户换成自己的。
 
-| 目录 | 内容 |
-|---|---|
-| [`docs/`](docs/) | 方法：怎么选任务、写规则、设护栏、做核验、维护和迁移 |
-| [`skill-template/`](skill-template/) | 空白 Skill 骨架 |
-| [`skills/`](skills/) | 4 个完整示例：报告转文章、GEO 发布、邮件名单、文档本地化 |
-| [`examples/`](examples/) | 虚构公司的输入和输出 |
-| [`evals/`](evals/) | 每个 Skill 的测试用例 |
-| [`tests/`](tests/) | 邮件名单脚本的自动测试 |
+内容来自我在一家 B2B 数据公司的日常市场工作。公司信息已全部去除，示例都用虚构公司。
+
+## 为什么做成 Skill
+
+提示词只帮得上一次。Skill 把经验留了下来，每次都按同一套标准做，换同事、换 AI 工具也能接着用。每个 Skill 里有三样东西：
+
+- **方法**：步骤、可以用的来源、验证过的格式。
+- **判断**：什么不能公开，哪几步必须由人来做。
+- **质量检查**：一个小脚本，专门找这类工作里代价最大的错误。
+
+运行 `python3 demo.py` 就能看到检查的效果，需要 Python 3.9 或更新版本，不用再装别的。
 
 ## 怎么用
 
-1. 挑一个和你每周工作最接近的 Skill。
-2. 安装：Claude Code 放到项目的 `.claude/skills/` 或 `~/.claude/skills/`；Claude 网页和桌面端打包上传为自定义 Skill；其他 AI 工具在 `AGENTS.md` 等说明文件里写一句「做邮件名单时按 skills/email-list-builder/SKILL.md 执行」。
-3. 修改文件里标着 `CONFIGURE` 的部分：禁用来源、受众分层、发送限制等。
-4. 正式使用前先跑一遍 [`evals/`](evals/) 里的用例。
+1. 选一个最接近你每周工作的 Skill。
+2. 安装。Claude Code：把 Skill 文件夹放进项目的 `.claude/skills/` 或 `~/.claude/skills/`；Claude 网页和桌面端：打包上传为自定义 Skill；其他 AI 工具：在 `AGENTS.md` 里写一句按哪个 `SKILL.md` 执行。
+3. 填好标着 `CONFIGURE` 的部分：禁用来源、目标客户、词表、发送上限。
+4. 正式使用前，跑一遍 [`evals/`](evals/) 里的用例。这些用例会故意引诱 AI 走捷径。
 
-## 五条原则
+## 做自己的 Skill
 
-1. **规则写一次。** 同一件事给 AI 解释过两次，就该写进 Skill。
-2. **事实要有出处。** 找不到出处的数字标为缺失，不填补。
-3. **准备不等于发布。** 起草、存草稿、提交、发布、改线上配置是五种不同的授权。
-4. **「生成了」不等于「做完了」。** 文件要打开检查，名单要查泄漏，平台状态要回读。
-5. **改一类，不改一个。** 发现一个错误，就查同类的所有错误。
+- [`docs/playbook.md`](docs/playbook.md)：五步方法，包括怎么把一条规则变成一道检查
+- [`docs/task-selection.md`](docs/task-selection.md)：哪些工作值得做成 Skill，哪些应该留给人
+- [`docs/team-rollout.md`](docs/team-rollout.md)：带一个团队试用两周的计划，和一场 90 分钟的工作坊
+- [`skill-template/`](skill-template/)：空白模板
+
+以上文档为英文。
 
 ## 许可
 
-[MIT](LICENSE)。
+[MIT](LICENSE)

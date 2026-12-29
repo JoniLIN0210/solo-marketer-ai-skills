@@ -1,0 +1,11 @@
+batch,platform,title,question_type,source,status,checked_on,link
+1,Q&A site,What is Kestrel Home Insights?,brand,Company fact page,published,2026-09-08,https://example.com/q/101
+1,Q&A site,Who uses Kestrel Home Insights?,brand,Company fact page,published,2026-09-08,https://example.com/q/102
+1,Article platform,Which countries does Kestrel Home Insights cover?,brand,Company fact page,published,2026-09-08,https://example.com/a/201
+1,Article platform,Is Kestrel Home Insights a retailer?,brand,Company fact page,rejected,2026-09-08,
+2,Q&A site,Why are calming products for pets growing?,category,Pet Wellness at Home 2026,published,2026-09-22,https://example.com/q/118
+2,Q&A site,Do pet owners trust calming chews?,category,Pet Wellness at Home 2026,published,2026-09-22,https://example.com/q/119
+2,Article platform,What do pet owners want from product testing?,category,Pet Wellness at Home 2026,under review,2026-09-22,
+2,Article platform,How do pet trends differ between Germany and the US?,category,Pet Wellness at Home 2026,published,2026-09-22,https://example.com/a/214
+2,Q&A site,Where can I find pet product launch data?,category,Company fact page,published,2026-09-22,https://example.com/q/121
+2,Q&A site,How is a pet owner survey designed?,category,Pet Wellness at Home 2026,draft,2026-09-22,

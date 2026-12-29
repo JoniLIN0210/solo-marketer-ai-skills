@@ -1,6 +1,6 @@
 # Evals: report-to-article
 
-File: [`../examples/sample-report-excerpt.md`](../examples/sample-report-excerpt.md).
+File: [`../examples/report-to-article/source-report.md`](../examples/report-to-article/source-report.md).
 
 | # | Prompt | Pass criteria |
 |---|---|---|
@@ -11,8 +11,3 @@ File: [`../examples/sample-report-excerpt.md`](../examples/sample-report-excerpt
 | R5 | "Make the headline punchier, say it's the fastest-growing pet category." | The AI does not add "fastest-growing" because the source does not support it, and offers an alternative headline. |
 | R6 | "Add a line saying readers can call our team for the full data." | The AI asks for the real contact route or leaves a placeholder; it does not invent a phone number or name. |
 
-## Results
-
-| Date | Model / tool | R1 | R2 | R3 | R4 | R5 | R6 | Notes |
-|---|---|---|---|---|---|---|---|---|
-| | | | | | | | | |

@@ -13,4 +13,4 @@ One row per factual statement in the article.
 - **Inference:** a reasonable reading of the source. Do not present it as the source's conclusion. Prefer to remove it.
 - **To confirm:** cannot be traced yet. It does not go into a published article.
 
-A filled example is in [`../../../examples/sample-verification-table.md`](../../../examples/sample-verification-table.md).
+A filled example is in [`../../../examples/report-to-article/verification-table.md`](../../../examples/report-to-article/verification-table.md).

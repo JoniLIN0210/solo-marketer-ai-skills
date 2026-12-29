@@ -1,12 +1,14 @@
+import contextlib
 import csv
 import importlib.util
+import io
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "skills" / "email-list-builder" / "scripts" / "build_list.py"
-EXAMPLES = ROOT / "examples"
+EXAMPLES = ROOT / "examples" / "email-list-builder"
 
 spec = importlib.util.spec_from_file_location("build_list", SCRIPT)
 build_list = importlib.util.module_from_spec(spec)
@@ -22,15 +24,16 @@ class BuildListTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.out = Path(self.tmp.name)
-        self.code = build_list.main([
-            "--contacts", str(EXAMPLES / "contacts.csv"),
-            "--blocklist", str(EXAMPLES / "blocklist.csv"),
-            "--already-received", str(EXAMPLES / "already_received.csv"),
-            "--exclude-status", "customer,unsubscribed,bounced,do_not_contact",
-            "--segments", "brand,supplier,manufacturer",
-            "--batch-size", "3",
-            "--out", str(self.out),
-        ])
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.code = build_list.main([
+                "--contacts", str(EXAMPLES / "contacts.csv"),
+                "--blocklist", str(EXAMPLES / "blocklist.csv"),
+                "--already-received", str(EXAMPLES / "already_received.csv"),
+                "--exclude-status", "customer,unsubscribed,bounced,do_not_contact",
+                "--segments", "brand,supplier,manufacturer",
+                "--batch-size", "3",
+                "--out", str(self.out),
+            ])
         self.send = [r["email"] for r in read_csv(self.out / "send_list.csv")]
         self.excluded = {r["email"]: r["reasons"] for r in read_csv(self.out / "excluded.csv")}
         self.batches = read_csv(self.out / "batches.csv")
